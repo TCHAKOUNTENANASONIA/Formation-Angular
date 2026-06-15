@@ -33,6 +33,6 @@ Une application web mobile-first ultra-légère qui génère automatiquement le 
 -- Framework : Angular.
 -- Stockage : ⁠LocalStorage⁠ pour sauvegarder les données localement sur le téléphone de l'utilisateur, sans besoin de serveur dans un premier temps.
  
- # CONTRAINTE CONNEXION
+ # 10. CONTRAINTE CONNEXION
  Mode 100 % Hors-ligne : L'application ne charge aucune image lourde et n'effectue aucune requête réseau pour fonctionner.
  Toutes les données saisies par le parent restent dans le navigateur du téléphone via le cache local. L'app est instantanée, même au fond d'un quartier sans réseau.
