@@ -1,59 +1,38 @@
-# Appsony
+Titre du projet
+VacciApp — Le carnet de vaccination de poche, toujours disponible, même sans réseau.
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.1.
+ Le problème
+Au Cameroun, les carnets de vaccination papier des nourrissons s'abîment, se perdent fréquemment ou sont oubliés à la maison lors des visites médicales. Cela entraîne des retards dans les rappels de vaccins essentiels (BCG, DTC, Polio...) et complique le suivi pour les parents et les Centres de Santé Intégrés (CSI).
+Cible (utilisateurs)
+ Les mamans, papas et tuteurs d'enfants de 0 à 5 ans au Cameroun.
+ Le personnel soignant des centres de santé pour une vérification rapide.
 
-## Development server
+ Proposition de valeur
+Une application web mobile-first ultra-légère qui génère automatiquement le calendrier vaccinal camerounais dès la naissance de l'enfant, accessible à 100 % hors-ligne pour ne plus jamais rater un vaccin vital.
 
-To start a local development server, run:
+ Fonctionnalités MVP (3 à 5 max)
+1. Création du profil de l'enfant : Saisie du nom, prénom et de la date de naissance.
+2. Génération automatique du calendrier : Calcul automatique des dates théoriques de tous les vaccins obligatoires selon le programme élargi de vaccination (PEV) du Cameroun.
+3. Suivi des vaccins : Possibilité de cocher un vaccin comme "Fait" en ajoutant la date réelle et le centre de santé.
+4. Indicateurs visuels (Statuts) : Code couleur simple pour repérer les vaccins (Vert = Fait, Orange = À faire bientôt, Rouge = En retard).
 
-```bash
-ng serve
-```
+Fonctionnalités bonus
+ Gestion multi-enfants sur le même écran.
+ Génération d'un récapitulatif textuel propre (format carte) à montrer au médecin.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Écrans / pages
+ Écran d'accueil : Liste des enfants enregistrés (ou formulaire d'ajout si premier accès).
+ Écran Calendrier : La liste chronologique des vaccins de l'enfant sélectionné, triée par âge (Naissance, 6 semaines, 10 semaines, etc.) avec l'état de chacun.
+ Écran Formulaire Vaccin : Une modale ou page simple pour marquer un vaccin comme effectué.
 
-## Code scaffolding
+ Données manipulées
+ Enfant : ⁠id⁠ (string), ⁠nom⁠ (string), ⁠prenom⁠ (string), ⁠dateNaissance⁠ (date).
+ Vaccin : ⁠id⁠ (string), ⁠nomVaccin⁠ (string), ⁠ageRequisMois⁠ (number), ⁠statut⁠ (enum: en_attente / fait / en_retard), ⁠dateAdministration⁠ (date, optionnel), ⁠lieu⁠ (string, optionnel).
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Stack technique
+ Framework : Angular.
+ Stockage : ⁠LocalStorage⁠ ou ⁠IndexedDB⁠ pour sauvegarder les données localement sur le téléphone de l'utilisateur, sans besoin de serveur dans un premier temps.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+ Contrainte connexion
+ Mode 100 % Hors-ligne : L'application ne charge aucune image lourde et n'effectue aucune requête réseau pour fonctionner.
+ Toutes les données saisies par le parent restent dans le navigateur du téléphone via le cache local. L'app est instantanée, même au fond d'un quartier sans réseau.
