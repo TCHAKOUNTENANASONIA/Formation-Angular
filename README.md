@@ -15,6 +15,8 @@ Une application web mobile-first ultra-légère qui génère automatiquement le 
 2. Génération automatique du calendrier : Calcul automatique des dates théoriques de tous les vaccins obligatoires selon le programme élargi de vaccination (PEV) du Cameroun.
 3. Suivi des vaccins : Possibilité de cocher un vaccin comme "Fait" en ajoutant la date réelle et le centre de santé.
 4. Indicateurs visuels (Statuts) : Code couleur simple pour repérer les vaccins (Vert = Fait, Orange = À faire bientôt, Rouge = En retard).
+5. Scanner le carnet PEV+OCR: L'utiisateur prend en  photo son carnet papier, l'app lit automatiquement les dates/tampons BCG, DTC, VPO... et remplit tout. Plus de saisie manuelle.
+6. Rappel de la vaccination par mail: 03 jours avant le vaccin 
 
 # 6. FONCTIONNALITES BONUS
  Gestion multi-enfants sur le même écran.
@@ -30,7 +32,9 @@ Une application web mobile-first ultra-légère qui génère automatiquement le 
  • Vaccin : ⁠id⁠ (string), ⁠nomVaccin⁠ (string), ⁠ageRequisMois⁠ (number), ⁠statut⁠ (enum: en_attente / fait / en_retard), ⁠dateAdministration⁠ (date, optionnel), ⁠lieu⁠ (string, optionnel).
 
 # 9. STACK TECHNIQUE
--- Framework : Angular.
+-- Frontend: Angular
+-- Backend: Spring boot
+-- OCR: Tesseract.js
 -- Stockage : ⁠LocalStorage⁠ pour sauvegarder les données localement sur le téléphone de l'utilisateur, sans besoin de serveur dans un premier temps.
  
  # 10. CONTRAINTE CONNEXION
